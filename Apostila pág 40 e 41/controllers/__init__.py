@@ -1,0 +1,1 @@
+from .tarefas_controller import tarefas_bp

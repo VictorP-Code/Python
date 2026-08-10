@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TaskFlow — Nova tarefa</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="app-shell">
+<nav class="navbar">
+    <a class="nav-brand" href="{{ url_for('tarefas.dashboard') }}"><span class="brand-mark">✓</span> TaskFlow</a>
+    <div class="nav-actions">
+        <button id="theme-toggle" class="theme-toggle" type="button" onclick="toggleTheme()">☾</button>
+        <a class="btn btn-secondary" href="{{ url_for('tarefas.dashboard') }}">← Voltar</a>
+    </div>
+</nav>
+<main class="form-page">
+    <div class="form-card">
+        <h2>Nova tarefa</h2>
+        <p class="subtitle">Adicione uma tarefa ao seu painel.</p>
+        <form method="POST" action="{{ url_for('tarefas.salvar') }}">
+            <div class="form-group">
+                <label for="titulo">Título</label>
+                <input id="titulo" name="titulo" maxlength="100" required placeholder="Ex.: Estudar Flask">
+            </div>
+            <div class="form-group">
+                <label for="descricao">Descrição</label>
+                <textarea id="descricao" name="descricao" maxlength="300" required placeholder="Descreva o que precisa ser feito..."></textarea>
+            </div>
+            <div class="form-group">
+                <label for="status">Status</label>
+                <select id="status" name="status" required>
+                    <option value="Pendente">Pendente</option>
+                    <option value="Em andamento">Em andamento</option>
+                    <option value="Concluída">Concluída</option>
+                </select>
+            </div>
+            <div class="form-actions">
+                <a class="btn btn-secondary" href="{{ url_for('tarefas.dashboard') }}">Cancelar</a>
+                <button class="btn btn-primary" type="submit">Salvar tarefa</button>
+            </div>
+        </form>
+    </div>
+</main>
+
+<script>
+(function () {
+    const savedTheme = localStorage.getItem("taskflow-theme");
+
+    if (savedTheme === "dark") {
+        document.body.classList.add("dark-mode");
+    }
+
+    function updateThemeButton() {
+        const button = document.getElementById("theme-toggle");
+        if (!button) return;
+
+        const dark = document.body.classList.contains("dark-mode");
+        button.textContent = dark ? "☀" : "☾";
+        button.title = dark ? "Ativar modo claro" : "Ativar modo escuro";
+        button.setAttribute("aria-label", button.title);
+    }
+
+    window.toggleTheme = function () {
+        const dark = document.body.classList.toggle("dark-mode");
+        localStorage.setItem("taskflow-theme", dark ? "dark" : "light");
+        updateThemeButton();
+    };
+
+    document.addEventListener("DOMContentLoaded", updateThemeButton);
+})();
+</script>
+
+</body>
+</html>
